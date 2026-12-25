@@ -7,5 +7,5 @@
     "skipLibCheck": true, "isolatedModules": true, "resolveJsonModule": true, "noEmit": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["src", "tests", "tools", "blender_pipeline/scripts", "vite.config.ts"]
+  "include": ["src", "tests", "tools", "scripts", "blender_pipeline/scripts", "vite.config.ts"]
 }

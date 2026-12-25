@@ -8,7 +8,7 @@ import { ArenaStage } from './arenaStage';
 import { CameraRig } from './cameraRig';
 import { Fallback2D } from './fallback2d';
 import { FloatingDamage } from './floatingDamage2d';
-import { ActorSlot } from './glbLoader';
+import { ActorSlot, setInk } from './glbLoader';
 import type { ClipName } from './modelTypes';
 import { PerfGovernor, type QualityLevel, type QualitySpec } from './perfGovernor';
 import { SceneHost } from './sceneHost';
@@ -83,7 +83,7 @@ export class GameStage {
   }
   private applyQuality(q: QualitySpec): void {
     if (!this.host) return;
-    this.host.setQuality(q); this.fx.particles.scale = q.particles; this.fx.setLightCount(q.dynamicLights); this.arena.applyQuality(q); this.street.applyQuality(q);
+    this.host.setQuality(q); setInk(q.level === 'HIGH'); this.fx.particles.scale = q.particles; this.fx.setLightCount(q.dynamicLights); this.arena.applyQuality(q); this.street.applyQuality(q);
   }
   setQuality(l: QualityLevel, auto = false): void { this.perf.set(l, auto); }
   setFast(on: boolean): void { this.fast = on; if (this.director) this.director.fast = on; }

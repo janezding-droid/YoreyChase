@@ -54,8 +54,10 @@ export function signTexture(text: string, color: string, vertical: boolean): THR
   const n = [...text].length;
   const [w, h] = vertical ? [128, 32 + n * 104] : [32 + n * 104, 128];
   return make(`sign:${text}${color}${vertical}`, w, h, (g) => {
-    g.fillStyle = '#07080d'; g.fillRect(0, 0, w, h); g.strokeStyle = color; g.lineWidth = 5; g.strokeRect(9, 9, w - 18, h - 18);
-    g.font = `900 84px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = color; g.shadowBlur = 16; g.fillStyle = color;
+    // 木底鐵框的招牌：字用骨白，顏色只留在框線與底紋
+    g.fillStyle = '#241c17'; g.fillRect(0, 0, w, h); g.strokeStyle = '#00000055'; g.lineWidth = 2; for (let i = 1; i < 6; i++) { g.beginPath(); if (vertical) { g.moveTo((w / 6) * i, 0); g.lineTo((w / 6) * i, h); } else { g.moveTo(0, (h / 6) * i); g.lineTo(w, (h / 6) * i); } g.stroke(); }
+    g.globalAlpha = 0.16; g.fillStyle = color; g.fillRect(0, 0, w, h); g.globalAlpha = 1; g.strokeStyle = '#0b0a0d'; g.lineWidth = 12; g.strokeRect(4, 4, w - 8, h - 8); g.strokeStyle = color; g.globalAlpha = 0.75; g.lineWidth = 3; g.strokeRect(13, 13, w - 26, h - 26); g.globalAlpha = 1;
+    g.font = `900 84px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#000'; g.shadowBlur = 8; g.fillStyle = '#e9e0cd';
     [...text].forEach((ch, i) => { const p = 16 + 52 + i * 104; if (vertical) g.fillText(ch, w / 2, p + 4); else g.fillText(ch, p, h / 2 + 5); });
   });
 }

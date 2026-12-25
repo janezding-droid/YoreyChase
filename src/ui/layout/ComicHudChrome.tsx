@@ -21,7 +21,7 @@ function Plate({ seat, side }: { seat: Seat; side: 'l' | 'r' }): JSX.Element {
       <div class="hpbar" role="meter" aria-label={`${ch.codeName} 生命`} aria-valuenow={hp} aria-valuemax={p.maxHp}><i class="lag" style={{ transform: `scaleX(${k})` }} /><i class="cur" style={{ transform: `scaleX(${k})` }} /><b>{hp}／{p.maxHp}</b></div>
       <div class="row">
         {sh > 0 && <span class="chip shieldtag">盾<span class="num">{sh}</span></span>}
-        {!mine && <span class="chip" style={{ background: '#fff', color: '#000' }}>手牌<span class="num">{p.hand.length}</span></span>}
+        {!mine && <span class="chip" style={{ background: 'var(--bone)', color: '#0b0a0d' }}>手牌<span class="num">{p.hand.length}</span></span>}
         {p.stance !== 'NONE' && <span class="chip" style={{ background: p.stance === 'DAWN' ? '#ffd27a' : '#c08aff', color: '#000' }}>{p.stance === 'DAWN' ? '曦光' : '陰林'}</span>}
         {st.map(([s, n]) => <span key={s} class={`chip ${STATUS_ZH[s].good ? 'st-good' : 'st-bad'}`} title={`${STATUS_ZH[s].name}：${STATUS_ZH[s].desc}`}>{STATUS_ZH[s].glyph}<span class="num">{n}</span></span>)}
         {p.bonds.map((b) => <span key={b} class="chip" style={{ background: 'var(--yel)', color: '#000' }} title={TWIN_BONDS[b].descZh}>雙生</span>)}

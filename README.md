@@ -1,6 +1,8 @@
 # 右鋭宇宙：街區競逐
 
-選一位主戰，沿霓虹街區招募副手、升級牌組，和其他三到七人競逐到最後。
+**線上玩：https://janezding-droid.github.io/YoreyChase/**
+
+選一位主戰，沿夜戰街區招募副手、升級牌組，和其他三到七人競逐到最後。
 
 ## 開始
 
@@ -9,23 +11,45 @@
 ```bash
 npm install
 npm run dev        # 開發伺服器，網址會顯示在終端機
-npm run build      # 正式建置，輸出到 dist/
+npm run build      # 正式建置，輸出到 docs/
 npm run preview    # 預覽正式建置
 ```
 
-`dist/` 是純靜態檔案，可放到 GitHub Pages 或任何靜態空間。請用網址開啟，不能直接雙擊 `index.html`。
+## 發布
+
+與右鋭特攻相同：GitHub Pages 從 `main` 分支的 `/docs` 發布，不使用 GitHub Actions。
+
+1. 跑完提交前檢查。
+2. `npm run release`：在 `public/version.json` 登記新版本編號，並建置到 `docs/`。
+3. 原始碼與 `docs/` 一起提交，推送到 `main`。
+
+已開啟的頁面每分鐘檢查一次版本，回到大廳時會提示更新。
 
 ## 看特效
 
 大廳點「特效鑑賞」（電腦也可按 `F3`），選角色後按「試放大招」。下方可單獨試放 31 種特效，右鍵或長按是大招版。
 
-## 換上 Blender 模型
+## 角色模型
+
+30 位都是正式 3D 模型，放在 `public/assets/models/*.bin`（gzip 的 GLB，選到才下載，每位約 0.35 MB）。右鋭、鑫鎧、衛亭、城礫、釋弘、雨槐、炳漢、雁序、硯帛、盟煦、官儀、勇志、楷輒直接沿用特戰英灝的模型；其餘 17 位由 `blender_pipeline/agents/` 的同一套產生器製作，配色、頭盔與武器取自右鋭特攻的首領設定。
+
+重新產生（需要 Python 的 `bpy`，以及 `git clone https://github.com/makehumancommunity/mpfb2`）：
+
+```bash
+MPFB_DATA=<mpfb2>/src/mpfb/data YH_RAW=blender_pipeline/raw python3 blender_pipeline/agents/street_roster.py
+npm run pack:agents -- <特戰英灝>/public/assets/models/agents blender_pipeline/raw
+npm run manifest
+```
+
+素材授權：人體底模與權重來自 MakeHuman／MPFB2（CC0），其餘網格、貼圖與動作皆由腳本產生。
+
+## 換上自製 Blender 模型
 
 1. 依 `blender_pipeline/spec/` 的規格製作，或先用範例起始檔：
    `blender -b --python blender_pipeline/scripts/make_sample_rig.py -- blender_pipeline/source_blends/yourui.blend`
 2. 驗證並匯出：
    `blender -b blender_pipeline/source_blends/yourui.blend --python blender_pipeline/scripts/validate_and_export_glb.py -- --char yourui`
-3. `npm run manifest`，重新整理遊戲。
+3. 刪掉同名的 `.bin`（`.bin` 優先於 `.glb`），執行 `npm run manifest`，重新整理遊戲。
 
 ## 開放多人連線
 

@@ -1,10 +1,10 @@
 {
   "releaseInfo": {
-    "latestVersion": "1.0.0",
+    "latestVersion": "1.1.0",
     "latestReleasedAtMs": 1798128000000,
-    "minAllowedVersion": "1.0.0"
+    "minAllowedVersion": "1.1.0"
   },
   "releases": {
-    "1_0_0": { "releasedAtMs": 1798128000000 }
+    "1_1_0": { "releasedAtMs": 1798128000000 }
   }
 }

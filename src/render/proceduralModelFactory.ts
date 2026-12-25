@@ -287,7 +287,7 @@ export class ProceduralActor implements ActorModel {
 }
 
 let auraTex: THREE.CanvasTexture | null = null;
-function auraTexture(): THREE.CanvasTexture {
+export function auraTexture(): THREE.CanvasTexture {
   if (auraTex) return auraTex;
   const c = document.createElement('canvas');
   c.width = c.height = 256;

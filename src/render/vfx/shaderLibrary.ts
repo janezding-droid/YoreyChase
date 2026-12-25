@@ -159,7 +159,25 @@ export function actorMaterial(rim: number): { material: THREE.MeshStandardMateri
   };
   return { material, uniforms };
 }
-/** 反向外殼描邊（漫畫墨線） */
+/** 替正式模型的材質加上同一組控制：發光倍率、染色、輪廓光、閃白、溶解。自發光材質（Glow）由 emissive 判斷 */
+export function patchActorMaterial(material: THREE.MeshStandardMaterial, u: ActorUniforms): void {
+  material.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj=position;');
+    s.fragmentShader = s.fragmentShader
+      .replace('#include <common>', `#include <common>\nvarying vec3 vObj;uniform float uGlow,uTintK,uFlashK,uDis;uniform vec3 uTint,uRim,uFlash;${NOISE}`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        float dn=fbm(vObj.xy*5.+vObj.z*3.);if(dn<uDis*1.05-.02)discard;
+        float dEdge=smoothstep(.09,0.,dn-uDis*1.05)*step(.001,uDis);
+        float em=max(totalEmissiveRadiance.r,max(totalEmissiveRadiance.g,totalEmissiveRadiance.b));
+        totalEmissiveRadiance=mix(totalEmissiveRadiance,uTint*em,uTintK)*uGlow;
+        float fr=pow(clamp(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),0.,1.),3.);
+        totalEmissiveRadiance+=uRim*fr*.22*step(em,.01)+uRim*dEdge*3.+uFlash*uFlashK;`);
+  };
+  material.customProgramCacheKey = () => 'agent';
+}
+export const actorUniforms = (rim: number): ActorUniforms => ({ uGlow: { value: 1 }, uTint: { value: new THREE.Color(1, 1, 1) }, uTintK: { value: 0 }, uRim: { value: new THREE.Color(rim) }, uFlash: { value: new THREE.Color(1, 1, 1) }, uFlashK: { value: 0 }, uDis: { value: 0 }, uTime: { value: 0 } });
+/** 反向外殼描邊（右鋭特攻的粗墨線） */
 export function outlineMaterial(): { material: THREE.ShaderMaterial; uniforms: { uW: { value: number }; uDis: { value: number }; uInk: { value: THREE.Color } } } {
   const uniforms = { uW: { value: 0.014 }, uDis: { value: 0 }, uInk: { value: new THREE.Color(0x05060a) } };
   const material = new THREE.ShaderMaterial({

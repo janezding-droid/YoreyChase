@@ -4,3 +4,5 @@ dist
 .env.local
 blender_pipeline/source_blends/*
 !blender_pipeline/source_blends/.gitkeep
+blender_pipeline/raw
+__pycache__

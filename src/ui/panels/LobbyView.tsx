@@ -58,7 +58,7 @@ export function LobbyView(): JSX.Element | null {
     <div class={tall ? 'scroll flex-1' : 'absolute panel tone scroll'} style={tall ? {} : { right: 24, top: 24, bottom: 24, width: 'min(520px,46vw)', padding: 18 }}>
       <div class={tall ? 'panel tone p-3' : ''}>
         <div class="flex justify-between items-center mb-2"><h2 class="m-0 font-black text-2xl">{NAV.find(([k]) => k === pane)![1]}</h2><button class="btn !min-h-[44px]" onClick={() => setPane('HOME')}>返回</button></div>
-        {pane === 'ROSTER' && <><input class="w-full border-3 border-black px-3 min-h-[44px] mb-2 bg-white" style={{ border: '3px solid #000' }} placeholder="搜尋名字、別名、稱號或大招" aria-label="搜尋角色" value={q} onInput={(e) => setQ(e.currentTarget.value)} /><RosterGrid sel={sel} onPick={setSel} q={q} />{!searchCharacters(q).length && <p>找不到符合的角色，換個關鍵字試試。</p>}<div class="mt-2"><CharInfo id={sel} /></div></>}
+        {pane === 'ROSTER' && <><input class="w-full px-3 min-h-[44px] mb-2" style={{ border: '3px solid #000' }} placeholder="搜尋名字、別名、稱號或大招" aria-label="搜尋角色" value={q} onInput={(e) => setQ(e.currentTarget.value)} /><RosterGrid sel={sel} onPick={setSel} q={q} />{!searchCharacters(q).length && <p>找不到符合的角色，換個關鍵字試試。</p>}<div class="mt-2"><CharInfo id={sel} /></div></>}
         {pane === 'TALENT' && <TalentPane />}
         {pane === 'ONLINE' && <OnlinePane />}
         {pane === 'SCORE' && <ScorePane />}
@@ -83,9 +83,9 @@ function OnlinePane(): JSX.Element {
   const ok = canMatchmake(gate.value);
   return <>
     {!ok && <p class="mt-0">{gate.value === 'OUTDATED_LOCKED' ? '版本過舊，更新後才能配對。' : gate.value === 'OFFLINE_SOLO_ONLY' ? '這個版本尚未接上伺服器，目前只能單人練習。單人練習同樣是四人競逐，由 AI 補位。' : '正在連線並檢查版本。'}</p>}
-    <label class="font-black">顯示名稱<input class="w-full px-3 min-h-[44px] mb-3 bg-white" style={{ border: '3px solid #000' }} maxLength={16} value={settings.value.name} onInput={(e) => setSettings({ name: e.currentTarget.value.trim() || '無名挑戰者' })} /></label>
+    <label class="font-black">顯示名稱<input class="w-full px-3 min-h-[44px] mb-3" style={{ border: '3px solid #000' }} maxLength={16} value={settings.value.name} onInput={(e) => setSettings({ name: e.currentTarget.value.trim() || '無名挑戰者' })} /></label>
     <div class="flex gap-2 flex-wrap mb-3"><button class="btn btn-red" disabled={!ok} onClick={() => void game.createRoom('PVP_4P')}>建立四人房</button><button class="btn btn-red" disabled={!ok} onClick={() => void game.createRoom('PVP_8P')}>建立八人房</button></div>
-    <div class="flex gap-2"><input class="flex-1 min-w-0 px-3 min-h-[44px] bg-white uppercase" style={{ border: '3px solid #000' }} maxLength={5} placeholder="五碼房號" aria-label="房號" value={code} onInput={(e) => setCode(e.currentTarget.value)} /><button class="btn" disabled={!ok || code.trim().length !== 5} onClick={() => void game.joinRoom(code)}>加入房間</button></div>
+    <div class="flex gap-2"><input class="flex-1 min-w-0 px-3 min-h-[44px] uppercase" style={{ border: '3px solid #000' }} maxLength={5} placeholder="五碼房號" aria-label="房號" value={code} onInput={(e) => setCode(e.currentTarget.value)} /><button class="btn" disabled={!ok || code.trim().length !== 5} onClick={() => void game.joinRoom(code)}>加入房間</button></div>
   </>;
 }
 function ScorePane(): JSX.Element {

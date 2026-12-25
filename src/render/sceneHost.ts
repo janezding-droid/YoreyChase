@@ -46,7 +46,7 @@ export class SceneHost {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.12;
     this.renderer.info.autoReset = false;
-    this.scene.fog = new THREE.FogExp2(0x0a0d1a, 0.028);
+    this.scene.fog = new THREE.FogExp2(0x0d0b0f, 0.028);
     this.scene.background = new THREE.Color(0x0a0d1a);
     this.scene.environment = this.makeEnvironment();
     this.scene.environmentIntensity = 0.75;
@@ -57,15 +57,15 @@ export class SceneHost {
   private readonly lost = (e: Event): void => { e.preventDefault(); this.stop(); this.onLost(); };
   private readonly restored = (): void => { this.scene.environment = this.makeEnvironment(); this.onRestored(); this.start(); };
 
-  /** 小型霓虹棚燈環境，給金屬裝甲可信的反射；不需要外部 HDR */
+  /** 小型棚燈環境（冷天光＋左右火光），給金屬裝甲可信的反射；不需要外部 HDR */
   private makeEnvironment(): THREE.Texture {
     const s = new THREE.Scene();
     const add = (color: number, k: number, w: number, h: number, x: number, y: number, z: number): void => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide }));
       m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
     };
-    s.background = new THREE.Color(0x131a30);
-    add(0xdfe9ff, 9, 5, 2.4, 0, 7, 2); add(0xffa060, 5, 2, 5, -7, 1.5, 2); add(0x5ea8ff, 5, 2, 5, 7, 1.5, 2); add(0xff5aa8, 3.5, 5, 1, 0, 2, -7); add(0x2a3252, 1, 14, 14, 0, -5, 0);
+    s.background = new THREE.Color(0x1c1a22);
+    add(0xdfe9ff, 9, 5, 2.4, 0, 7, 2); add(0xffa060, 5, 2, 5, -7, 1.5, 2); add(0x8fb0e0, 4.5, 2, 5, 7, 1.5, 2); add(0xffb070, 3, 5, 1, 0, 2, -7); add(0x2a3252, 1, 14, 14, 0, -5, 0);
     const pm = new THREE.PMREMGenerator(this.renderer);
     const t = pm.fromScene(s, 0.03).texture;
     pm.dispose();

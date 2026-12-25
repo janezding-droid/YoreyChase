@@ -35,7 +35,7 @@ export function DeckInspector(): JSX.Element | null {
           </div>}
           {t === 'RELIC' && p?.charId && <div class="p-4 flex flex-col gap-3">
             {[p.charId, ...p.deputies].map((id, i) => { const ch = getCharacter(id); return <div key={id} class="infobox" style={cssVars(ch.faction)}><b class="text-lg">{ch.codeName}</b>　{ch.titleZh}・{FACTIONS[ch.faction].nameZh}<span class="tag ml-2">{i ? '副手' : '主戰'}</span><br />{i ? '提供簽名牌與最大生命' : `被動「${ch.passive.nameZh}」：${passiveText(ch.passive)}`}</div>; })}
-            {activeBonds(p.charId, p.deputies).map((b) => <div key={b} class="opt" style={{ background: 'var(--yel)' }}><b>{TWIN_BONDS[b].nameZh}</b>{TWIN_BONDS[b].descZh}</div>)}
+            {activeBonds(p.charId, p.deputies).map((b) => <div key={b} class="opt sel"><b>{TWIN_BONDS[b].nameZh}</b>{TWIN_BONDS[b].descZh}</div>)}
             <h3 class="font-black text-lg m-0">遺物</h3>{p.relics.length ? p.relics.map((id) => { const r = getRelic(id); return <div key={id} class="opt"><b class="flex-none text-xl w-8 text-center">{r.glyph}</b><span><b>{r.nameZh}</b><br />{relicText(r)}</span></div>; }) : <p class="m-0">還沒有遺物。黑市、街區事件與擂台可以取得。</p>}
           </div>}
           {t === 'RANK' && <div class="p-4"><RankStrip inline /></div>}

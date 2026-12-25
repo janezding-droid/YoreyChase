@@ -1,12 +1,12 @@
-/** 3D 橫向霓虹街區：與 arenaStage 共用同一 Renderer，隊伍沿街奔跑並停靠立體牌樓。 */
+/** 3D 橫向石街：與 arenaStage 共用同一 Renderer，隊伍沿街奔跑並停靠立體牌樓。 */
 import * as THREE from 'three';
 import { STOP_KINDS, type StopKind } from '../data/streets';
-import { buildings, rain, sign, skyDome, wetFloor } from './cityKit';
+import { brazier, buildings, rain, sign, skyDome, tickFires, wetFloor } from './cityKit';
 import type { ActorModel } from './modelTypes';
 import type { QualitySpec } from './perfGovernor';
 
 export const STOP_GAP = 9;
-const SHOP = ['深夜刀削', '符紙批發', '鐵鋪', '夜市', '當舖', '茶行', '麻雀', '修錶', '牌藝社', '卦攤', '麵', '藥'];
+const SHOP = ['深夜刀削', '符紙批發', '鐵鋪', '夜市', '當舖', '茶行', '鐵匠', '傭兵', '牌藝社', '卦攤', '麵', '藥'];
 const hexCss = (n: number): string => `#${n.toString(16).padStart(6, '0')}`;
 
 export class StreetScrollStage {
@@ -23,6 +23,7 @@ export class StreetScrollStage {
   private rainfall: ReturnType<typeof rain> | null = null;
   private readonly key = new THREE.DirectionalLight(0xfff0e0, 2.4);
   private readonly front = new THREE.PointLight(0xffc080, 26, 9, 1.4);
+  private readonly fires = new THREE.Group();
   private stopLights: { x: number; color: number }[] = [];
   get cameraX(): number { return this.x; }
 
@@ -32,18 +33,19 @@ export class StreetScrollStage {
     for (let i = 0; i < 46; i++) { list.push({ x: -16 + i * 1.7, z: -4.9 - (i % 3) * 0.35, w: 1.9, h: 3.4 + ((i * 7) % 5) * 0.9, d: 2 }); if (i % 2) list.push({ x: -18 + i * 1.9, z: -12 - (i % 5), w: 3.2, h: 9 + ((i * 11) % 7) * 1.6, d: 3 }); }
     this.group.add(this.sky, f, buildings(list));
     for (let i = 0; i < 26; i++) {
-      const s = sign({ text: SHOP[(i * 5) % SHOP.length]!, color: ['#ff7a3c', '#35e0d0', '#ff4f8a', '#ffd23c', '#8fb4ff', '#c3ff3c'][i % 6]!, x: -13 + i * 2.7, y: 2.2 + ((i * 3) % 4) * 0.55, z: -3.55, h: i % 3 === 0 ? 1.9 : 0.62, vertical: i % 3 === 0 });
+      const s = sign({ text: SHOP[(i * 5) % SHOP.length]!, color: ['#d08a4a', '#5a9a94', '#b8434a', '#c99a4a', '#7a86b0', '#8a9a5a'][i % 6]!, x: -13 + i * 2.7, y: 2.2 + ((i * 3) % 4) * 0.55, z: -3.55, h: i % 3 === 0 ? 1.9 : 0.62, vertical: i % 3 === 0 });
       if (i % 3 === 0) { s.rotation.y = 0.9; s.position.z = -3.0; }
-      s.material.fog = true;
+      s.material.fog = true; s.material.color.setScalar(0.62);
       this.group.add(s);
     }
     // 沿路纜線與燈籠
-    const lantern = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff6a38).multiplyScalar(1.5), toneMapped: false }), 60);
+    const lantern = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffa050).multiplyScalar(1.25), toneMapped: false }), 60);
     const m = new THREE.Matrix4();
     for (let i = 0; i < 60; i++) m.setPosition(-14 + i * 1.15, 4.1 - Math.abs(Math.sin(i * 0.52)) * 0.55, -2.2), lantern.setMatrixAt(i, m);
     lantern.frustumCulled = false;
+    for (let i = 0; i < 12; i++) this.fires.add(brazier(-10 + i * 5.4, -2.7, 1));
     this.key.position.set(-3, 7, 7);
-    this.group.add(lantern, this.key, this.key.target, new THREE.HemisphereLight(0x90a4dc, 0x3a2420, 1.0), this.front);
+    this.group.add(this.fires, lantern, this.key, this.key.target, new THREE.HemisphereLight(0x90a4dc, 0x3a2420, 1.0), this.front);
   }
   setStops(kinds: StopKind[]): void {
     for (const g of this.gates) { this.group.remove(g); g.traverse((o) => { const q = o as THREE.Mesh; if (q.isMesh) { q.geometry.dispose(); (q.material as THREE.Material).dispose(); } }); }
@@ -51,8 +53,8 @@ export class StreetScrollStage {
     this.gates = kinds.map((k, i) => {
       const d = STOP_KINDS[k];
       const g = new THREE.Group(); g.position.set((i + 1) * STOP_GAP + 1.9, 0, -1.7);
-      const post = new THREE.MeshStandardMaterial({ color: 0x5a1a16, roughness: 0.5, metalness: 0.2, emissive: d.color, emissiveIntensity: 0.05 });
-      const neon = new THREE.MeshBasicMaterial({ color: new THREE.Color(d.color).multiplyScalar(1.7), toneMapped: false });
+      const post = new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: 0.9, metalness: 0.05, emissive: d.color, emissiveIntensity: 0.03 });
+      const neon = new THREE.MeshBasicMaterial({ color: new THREE.Color(d.color).multiplyScalar(0.9), toneMapped: false });
       for (const s of [1, -1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.1, 0.24), post); p.position.set(s * 1.35, 1.55, 0); const n = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.9, 0.05), neon); n.position.set(s * 1.35, 1.5, 0.16); g.add(p, n); }
       const beam = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.24, 0.34), post); beam.position.y = 3.15;
       const roof = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.12, 0.7), post); roof.position.y = 3.62; const e = new THREE.Mesh(new THREE.BoxGeometry(4.24, 0.045, 0.045), neon); e.position.set(0, 3.55, 0.36);
@@ -96,13 +98,13 @@ export class StreetScrollStage {
     }
     for (const a of this.team) a.update(dt);
     this.npc?.update(dt);
-    this.floor.uniforms.uT.value = this.t;
+    this.floor.uniforms.uT.value = this.t; tickFires(this.fires, this.t);
     const near = [...this.stopLights].sort((a, b) => Math.abs(a.x - this.x) - Math.abs(b.x - this.x)).slice(0, 3);
     for (let i = 0; i < 8; i++) {
       const L = this.floor.uniforms.uL.value[i]!, C = this.floor.uniforms.uLC.value[i]!;
       const g = near[i];
       if (g) { L.set(g.x, 2.3, -1.6, 1.3); C.setHex(g.color); }
-      else { const bx = Math.floor(this.x / 5.4) * 5.4 + (i - 5) * 5.4; L.set(bx, 2.4, -3.4, 0.8); C.setHSL(((bx * 0.137) % 1 + 1) % 1, 0.85, 0.55); }
+      else { const bx = -10 + Math.round((this.x + 10) / 5.4 + i - 5) * 5.4; L.set(bx, 1.4, -2.7, 0.75); C.setHex(0xff8a3a); }
     }
     this.front.position.set(this.x + 1.5, 2.6, 2.4);
     this.key.position.x = this.x - 3; this.key.target.position.set(this.x, 1, 0);
