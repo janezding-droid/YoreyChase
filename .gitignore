@@ -1,0 +1,6 @@
+node_modules
+dist
+.env
+.env.local
+blender_pipeline/source_blends/*
+!blender_pipeline/source_blends/.gitkeep

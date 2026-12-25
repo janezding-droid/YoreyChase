@@ -1,0 +1,456 @@
+{
+  "schema": 1,
+  "generatedFrom": "blender_pipeline/scripts/build_manifest.ts",
+  "models": {
+    "yourui": {
+      "id": "yourui",
+      "nameZh": "右鋭",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "binghan": {
+      "id": "binghan",
+      "nameZh": "炳漢",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "hongyin": {
+      "id": "hongyin",
+      "nameZh": "虹胤",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "guancheng": {
+      "id": "guancheng",
+      "nameZh": "貫成",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "xinkai": {
+      "id": "xinkai",
+      "nameZh": "鑫鎧",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "chengli": {
+      "id": "chengli",
+      "nameZh": "城礫",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "junqin": {
+      "id": "junqin",
+      "nameZh": "峻欽",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "jinghua": {
+      "id": "jinghua",
+      "nameZh": "勁樺",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "shihong": {
+      "id": "shihong",
+      "nameZh": "釋弘",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "guanyi": {
+      "id": "guanyi",
+      "nameZh": "官儀",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "yanbo": {
+      "id": "yanbo",
+      "nameZh": "硯帛",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "xinfu": {
+      "id": "xinfu",
+      "nameZh": "辛符",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "yanxu": {
+      "id": "yanxu",
+      "nameZh": "雁序",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "kaizhe": {
+      "id": "kaizhe",
+      "nameZh": "楷輒",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "yongzhi": {
+      "id": "yongzhi",
+      "nameZh": "勇志",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "changting": {
+      "id": "changting",
+      "nameZh": "裳婷",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "yuhuai": {
+      "id": "yuhuai",
+      "nameZh": "雨槐",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "mengxu": {
+      "id": "mengxu",
+      "nameZh": "盟煦",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "zisong": {
+      "id": "zisong",
+      "nameZh": "茈菘",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "huiling": {
+      "id": "huiling",
+      "nameZh": "彙靈",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "weiting": {
+      "id": "weiting",
+      "nameZh": "衛亭",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "juncheng": {
+      "id": "juncheng",
+      "nameZh": "郡埕",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "yinhao": {
+      "id": "yinhao",
+      "nameZh": "陰嚎",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "yingxiang": {
+      "id": "yingxiang",
+      "nameZh": "鷹橡",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "zhipu": {
+      "id": "zhipu",
+      "nameZh": "緻璞",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "shaoyu": {
+      "id": "shaoyu",
+      "nameZh": "哨虞",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "shaoqi": {
+      "id": "shaoqi",
+      "nameZh": "哨騎",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "honggang": {
+      "id": "honggang",
+      "nameZh": "鴻罡",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "chongyi": {
+      "id": "chongyi",
+      "nameZh": "崇役",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    },
+    "dingyu": {
+      "id": "dingyu",
+      "nameZh": "鼎渝",
+      "path": null,
+      "scale": 1,
+      "fallback": true,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {}
+    }
+  }
+}

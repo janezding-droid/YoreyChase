@@ -1,0 +1,92 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "meta": { ".read": true, ".write": false },
+    "rooms": {
+      "$room": {
+        "meta": {
+          ".read": "auth != null",
+          ".write": "auth != null && newData.exists() && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || data.child('hostUid').val() === auth.uid)",
+          ".validate": "newData.hasChildren(['hostUid','mode','seed','clientVersion','status','createdAt'])",
+          "hostUid": {
+            ".write": "auth != null && data.exists() && newData.val() === auth.uid && root.child('rooms').child($room).child('members').child(auth.uid).child('online').val() === true && root.child('rooms').child($room).child('members').child(data.val()).child('online').val() !== true",
+            ".validate": "newData.isString()"
+          },
+          "mode": { ".validate": "newData.val() === 'PVP_4P' || newData.val() === 'PVP_8P'" },
+          "seed": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4294967295 && (!data.exists() || newData.val() === data.val())" },
+          "clientVersion": {
+            ".validate": "newData.isString() && root.child('meta/releases').child(newData.val().replace('.', '_')).child('releasedAtMs').isNumber() && root.child('meta/releaseInfo/latestReleasedAtMs').val() - root.child('meta/releases').child(newData.val().replace('.', '_')).child('releasedAtMs').val() <= 172800000"
+          },
+          "status": { ".validate": "newData.val() === 'LOBBY' || newData.val() === 'PLAYING' || newData.val() === 'DONE'" },
+          "createdAt": { ".validate": "newData.val() === now || newData.val() === data.val()" },
+          "$other": { ".validate": false }
+        },
+        "members": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('meta').exists() && (data.exists() || root.child('rooms').child($room).child('meta/status').val() === 'LOBBY')",
+            ".validate": "newData.hasChildren(['name','online','joinedAt'])",
+            "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16" },
+            "online": { ".validate": "newData.isBoolean()" },
+            "joinedAt": { ".validate": "newData.isNumber() && (newData.val() === now || newData.val() === data.val())" },
+            "$other": { ".validate": false }
+          }
+        },
+        "steps": {
+          ".read": "auth != null && root.child('rooms').child($room).child('members').child(auth.uid).exists()",
+          ".indexOn": "at",
+          "$seq": {
+            ".write": "auth != null && !data.exists() && root.child('rooms').child($room).child('meta/hostUid').val() === auth.uid",
+            ".validate": "newData.hasChildren(['d','at']) && newData.child('d').isString() && newData.child('d').val().length < 4000 && newData.child('at').val() === now"
+          }
+        },
+        "intents": {
+          ".read": "auth != null && root.child('rooms').child($room).child('meta/hostUid').val() === auth.uid",
+          "$uid": {
+            ".indexOn": "at",
+            "$id": {
+              ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('rooms').child($room).child('members').child(auth.uid).exists()",
+              ".validate": "newData.hasChildren(['d','at']) && newData.child('d').isString() && newData.child('d').val().length < 2000 && newData.child('at').val() === now"
+            }
+          }
+        },
+        "direct": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".indexOn": "at",
+            "$id": {
+              ".write": "auth != null && ((!data.exists() && root.child('rooms').child($room).child('meta/hostUid').val() === auth.uid) || (auth.uid === $uid && !newData.exists()))",
+              ".validate": "newData.hasChildren(['d','at']) && newData.child('d').isString() && newData.child('at').val() === now"
+            }
+          }
+        }
+      }
+    },
+    "leaderboard": {
+      "$mode": {
+        ".read": true,
+        "$uid": {
+          "$match": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && ($mode === 'PVP_4P' || $mode === 'PVP_8P')",
+            ".validate": "newData.hasChildren(['name','mode','charId','placement','wins','rounds','score','matchSeed','clientVersion','submittedAt'])",
+            "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16" },
+            "mode": { ".validate": "newData.val() === $mode" },
+            "charId": { ".validate": "newData.isString() && newData.val().matches(/^[a-z]{3,16}$/)" },
+            "placement": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 8" },
+            "wins": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 40" },
+            "rounds": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 40" },
+            "score": { ".validate": "newData.isNumber() && newData.val() === (($mode === 'PVP_8P' ? 8 : 4) - newData.parent().child('placement').val()) * 100 + newData.parent().child('wins').val() * 40 + newData.parent().child('rounds').val() * 5" },
+            "matchSeed": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4294967295" },
+            "clientVersion": {
+              ".validate": "newData.isString() && root.child('meta/releases').child(newData.val().replace('.', '_')).child('releasedAtMs').isNumber() && root.child('meta/releaseInfo/latestReleasedAtMs').val() - root.child('meta/releases').child(newData.val().replace('.', '_')).child('releasedAtMs').val() <= 172800000"
+            },
+            "submittedAt": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+    "$other": { ".validate": false }
+  }
+}
