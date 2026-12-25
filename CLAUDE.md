@@ -33,7 +33,7 @@ data ← rules ← core ← network ← ui
 
 ## 發布
 
-直接提交到 `main`，不使用 GitHub Actions。`npm run release` 登記版本並建置到 `docs/`，連同原始碼一起提交。提交訊息用繁體中文說明更新內容。不可手改 `docs/`。
+直接提交到 `main`，不使用 GitHub Actions。`npm run release` 登記版本並建置到 `dist/`，提交推送後執行 `npm run publish:pages` 推到 `gh-pages` 分支。提交訊息用繁體中文說明更新內容。不可手改 `gh-pages`。
 
 ## 常用流程
 

@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 const releases = (JSON.parse(readFileSync(new URL('./public/version.json', import.meta.url), 'utf8')) as { list: { b: string }[] }).list;
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
-// 與右鋭特攻相同：正式建置輸出到 docs/ 並提交，GitHub Pages 從 main 的 /docs 發布
+// __BUILD__ 取自 version.json 最後一筆，供網站更新提示比對
 export default defineConfig(({ command }) => ({
   base: './',
   plugins: [preact(), tailwindcss()],
@@ -16,8 +16,6 @@ export default defineConfig(({ command }) => ({
     __BUILD_TIME_MS__: JSON.stringify(Date.now()),
   },
   build: {
-    outDir: 'docs',
-    emptyOutDir: true,
     target: 'es2022',
     chunkSizeWarningLimit: 900,
     rollupOptions: {

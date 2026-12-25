@@ -11,17 +11,18 @@
 ```bash
 npm install
 npm run dev        # 開發伺服器，網址會顯示在終端機
-npm run build      # 正式建置，輸出到 docs/
+npm run build      # 正式建置，輸出到 dist/
 npm run preview    # 預覽正式建置
 ```
 
 ## 發布
 
-與右鋭特攻相同：GitHub Pages 從 `main` 分支的 `/docs` 發布，不使用 GitHub Actions。
+原始碼直接提交到 `main`，網站由 `gh-pages` 分支發布（與特戰英灝相同），不使用 GitHub Actions。
 
 1. 跑完提交前檢查。
-2. `npm run release`：在 `public/version.json` 登記新版本編號，並建置到 `docs/`。
-3. 原始碼與 `docs/` 一起提交，推送到 `main`。
+2. `npm run release`：在 `public/version.json` 登記新版本編號，並建置到 `dist/`。
+3. 提交並推送到 `main`。
+4. `npm run publish:pages`：把 `dist/` 推到 `gh-pages`，約一分鐘後生效。
 
 已開啟的頁面每分鐘檢查一次版本，回到大廳時會提示更新。
 

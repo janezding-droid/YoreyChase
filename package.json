@@ -11,6 +11,7 @@
     "manifest": "tsx blender_pipeline/scripts/build_manifest.ts",
     "build": "npm run manifest && tsc --noEmit && vite build",
     "release": "tsx scripts/release.ts && npm run build",
+    "publish:pages": "tsx scripts/publish.ts",
     "pack:agents": "node blender_pipeline/scripts/pack_agents.mjs",
     "preview": "vite preview",
     "test:rules": "tsx tests/rtdbRules.emulator.ts && tsx tests/rtdbRoom.emulator.ts"
