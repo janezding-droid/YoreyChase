@@ -1,0 +1,1236 @@
+{
+  "schema": 1,
+  "generatedFrom": "blender_pipeline/scripts/build_manifest.ts",
+  "models": {
+    "yourui": {
+      "id": "yourui",
+      "nameZh": "右鋭",
+      "path": "assets/models/yourui.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.361
+        },
+        "Cast": {
+          "hit": 0.462
+        },
+        "Ult": {
+          "hit": 0.457
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 355092
+    },
+    "binghan": {
+      "id": "binghan",
+      "nameZh": "炳漢",
+      "path": "assets/models/binghan.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.357
+        },
+        "Cast": {
+          "hit": 0.4
+        },
+        "Ult": {
+          "hit": 0.462
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 345255
+    },
+    "hongyin": {
+      "id": "hongyin",
+      "nameZh": "虹胤",
+      "path": "assets/models/hongyin.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.357
+        },
+        "Cast": {
+          "hit": 0.4
+        },
+        "Ult": {
+          "hit": 0.462
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 367410
+    },
+    "guancheng": {
+      "id": "guancheng",
+      "nameZh": "貫成",
+      "path": "assets/models/guancheng.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.35
+        },
+        "Cast": {
+          "hit": 0.333
+        },
+        "Ult": {
+          "hit": 0.48
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 350845
+    },
+    "xinkai": {
+      "id": "xinkai",
+      "nameZh": "鑫鎧",
+      "path": "assets/models/xinkai.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.344
+        },
+        "Cast": {
+          "hit": 0.444
+        },
+        "Ult": {
+          "hit": 0.48
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 376699
+    },
+    "chengli": {
+      "id": "chengli",
+      "nameZh": "城礫",
+      "path": "assets/models/chengli.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.4
+        },
+        "Ult": {
+          "hit": 0.522
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 347505
+    },
+    "junqin": {
+      "id": "junqin",
+      "nameZh": "峻欽",
+      "path": "assets/models/junqin.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.44
+        },
+        "Cast": {
+          "hit": 0.429
+        },
+        "Ult": {
+          "hit": 0.531
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 321693
+    },
+    "jinghua": {
+      "id": "jinghua",
+      "nameZh": "勁樺",
+      "path": "assets/models/jinghua.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.357
+        },
+        "Cast": {
+          "hit": 0.4
+        },
+        "Ult": {
+          "hit": 0.462
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 359989
+    },
+    "shihong": {
+      "id": "shihong",
+      "nameZh": "釋弘",
+      "path": "assets/models/shihong.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.429
+        },
+        "Ult": {
+          "hit": 0.529
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 348701
+    },
+    "guanyi": {
+      "id": "guanyi",
+      "nameZh": "官儀",
+      "path": "assets/models/guanyi.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.429
+        },
+        "Ult": {
+          "hit": 0.519
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 334719
+    },
+    "yanbo": {
+      "id": "yanbo",
+      "nameZh": "硯帛",
+      "path": "assets/models/yanbo.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.381
+        },
+        "Cast": {
+          "hit": 0.4
+        },
+        "Ult": {
+          "hit": 0.482
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 346437
+    },
+    "xinfu": {
+      "id": "xinfu",
+      "nameZh": "辛符",
+      "path": "assets/models/xinfu.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.429
+        },
+        "Ult": {
+          "hit": 0.519
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 338016
+    },
+    "yanxu": {
+      "id": "yanxu",
+      "nameZh": "雁序",
+      "path": "assets/models/yanxu.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.429
+        },
+        "Ult": {
+          "hit": 0.5
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 352663
+    },
+    "kaizhe": {
+      "id": "kaizhe",
+      "nameZh": "楷輒",
+      "path": "assets/models/kaizhe.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.429
+        },
+        "Ult": {
+          "hit": 0.482
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 360826
+    },
+    "yongzhi": {
+      "id": "yongzhi",
+      "nameZh": "勇志",
+      "path": "assets/models/yongzhi.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.35
+        },
+        "Cast": {
+          "hit": 0.333
+        },
+        "Ult": {
+          "hit": 0.48
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 360670
+    },
+    "changting": {
+      "id": "changting",
+      "nameZh": "裳婷",
+      "path": "assets/models/changting.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.361
+        },
+        "Cast": {
+          "hit": 0.462
+        },
+        "Ult": {
+          "hit": 0.457
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 365801
+    },
+    "yuhuai": {
+      "id": "yuhuai",
+      "nameZh": "雨槐",
+      "path": "assets/models/yuhuai.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.4
+        },
+        "Ult": {
+          "hit": 0.477
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 352320
+    },
+    "mengxu": {
+      "id": "mengxu",
+      "nameZh": "盟煦",
+      "path": "assets/models/mengxu.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.444
+        },
+        "Ult": {
+          "hit": 0.519
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 367382
+    },
+    "zisong": {
+      "id": "zisong",
+      "nameZh": "茈菘",
+      "path": "assets/models/zisong.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.444
+        },
+        "Ult": {
+          "hit": 0.519
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 364854
+    },
+    "huiling": {
+      "id": "huiling",
+      "nameZh": "彙靈",
+      "path": "assets/models/huiling.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.344
+        },
+        "Cast": {
+          "hit": 0.444
+        },
+        "Ult": {
+          "hit": 0.48
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 384772
+    },
+    "weiting": {
+      "id": "weiting",
+      "nameZh": "衛亭",
+      "path": "assets/models/weiting.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.444
+        },
+        "Ult": {
+          "hit": 0.404
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 350686
+    },
+    "juncheng": {
+      "id": "juncheng",
+      "nameZh": "郡埕",
+      "path": "assets/models/juncheng.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.35
+        },
+        "Cast": {
+          "hit": 0.333
+        },
+        "Ult": {
+          "hit": 0.48
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 325607
+    },
+    "yinhao": {
+      "id": "yinhao",
+      "nameZh": "陰嚎",
+      "path": "assets/models/yinhao.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.429
+        },
+        "Ult": {
+          "hit": 0.529
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 374121
+    },
+    "yingxiang": {
+      "id": "yingxiang",
+      "nameZh": "鷹橡",
+      "path": "assets/models/yingxiang.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.55
+        },
+        "Cast": {
+          "hit": 0.429
+        },
+        "Ult": {
+          "hit": 0.531
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 366361
+    },
+    "zhipu": {
+      "id": "zhipu",
+      "nameZh": "緻璞",
+      "path": "assets/models/zhipu.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.357
+        },
+        "Cast": {
+          "hit": 0.4
+        },
+        "Ult": {
+          "hit": 0.462
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 344555
+    },
+    "shaoyu": {
+      "id": "shaoyu",
+      "nameZh": "哨虞",
+      "path": "assets/models/shaoyu.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.55
+        },
+        "Cast": {
+          "hit": 0.429
+        },
+        "Ult": {
+          "hit": 0.531
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 363599
+    },
+    "shaoqi": {
+      "id": "shaoqi",
+      "nameZh": "哨騎",
+      "path": "assets/models/shaoqi.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.429
+        },
+        "Ult": {
+          "hit": 0.519
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 336344
+    },
+    "honggang": {
+      "id": "honggang",
+      "nameZh": "鴻罡",
+      "path": "assets/models/honggang.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.357
+        },
+        "Cast": {
+          "hit": 0.4
+        },
+        "Ult": {
+          "hit": 0.462
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 347786
+    },
+    "chongyi": {
+      "id": "chongyi",
+      "nameZh": "崇役",
+      "path": "assets/models/chongyi.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.25
+        },
+        "Cast": {
+          "hit": 0.444
+        },
+        "Ult": {
+          "hit": 0.519
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 389243
+    },
+    "dingyu": {
+      "id": "dingyu",
+      "nameZh": "鼎渝",
+      "path": "assets/models/dingyu.bin",
+      "scale": 1,
+      "fallback": false,
+      "anchors": [
+        "Weapon_R",
+        "Weapon_L",
+        "VFX_Origin",
+        "Hit_Center",
+        "Camera_Ult_Anchor"
+      ],
+      "clips": {
+        "Idle": {
+          "hit": 0
+        },
+        "Run": {
+          "hit": 0
+        },
+        "Attack": {
+          "hit": 0.361
+        },
+        "Cast": {
+          "hit": 0.462
+        },
+        "Ult": {
+          "hit": 0.457
+        },
+        "Hit": {
+          "hit": 0.2
+        },
+        "Block": {
+          "hit": 0.1
+        },
+        "KO": {
+          "hit": 0.5
+        }
+      },
+      "bytes": 359089
+    }
+  }
+}
